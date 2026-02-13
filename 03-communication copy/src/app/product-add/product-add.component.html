@@ -1,0 +1,31 @@
+<p>product-add works!</p>
+
+<div class="container mt-4">
+  <h2>Add Product</h2>
+
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+
+    <div class="mb-3">
+      <label>Product Name</label>
+      <input class="form-control" formControlName="pname">
+      <div class="text-danger" *ngIf="productForm.get('pname')?.touched && productForm.get('pname')?.invalid">
+        Product name is required (min 3 chars)
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label>Price</label>
+      <input type="number" class="form-control" formControlName="price">
+      <div class="text-danger" *ngIf="productForm.get('price')?.touched && productForm.get('price')?.invalid">
+        Price must be greater than 0
+      </div>
+    </div>
+
+
+
+    <button class="btn btn-success" [disabled]="productForm.invalid">
+      Save Product
+    </button>
+
+  </form>
+</div>
